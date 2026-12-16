@@ -2,17 +2,13 @@
 
 Schedule a Windows shutdown when a task finishes in a local Codex conversation. The hook is opt-in for one turn at a time and runs independently of Codex skills.
 
-## Install
+## Install on Windows
 
-Requires Windows, local Codex with hook support, and Python 3.11 or newer. Clone this repository or download [`shutdown_hook.py`](shutdown_hook.py). In PowerShell, run this from the directory containing the script:
+1. Download the [ZIP](https://github.com/EstusFlask/codex-shutdown-hook/archive/refs/heads/main.zip) and extract it, or clone the repository.
+2. Double-click [`install.bat`](install.bat) in the extracted folder. It uses the Windows PowerShell that ships with Windows. No Python or separate PowerShell installation is required.
+3. In the Codex desktop app, open **Settings → Hooks**. Review and trust the three entries for `shutdown-hook.ps1`: `UserPromptSubmit`, `Stop`, and `Interrupt`. Reopen Codex if the entries do not appear. CLI users can review them with `/hooks`. [Codex hooks and trust](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
 
-```powershell
-py -3 .\shutdown_hook.py install
-```
-
-The installer copies the script into `$CODEX_HOME\codex-shutdown-hook` and merges three entries into `$CODEX_HOME\hooks.json`. If `CODEX_HOME` is unset, it uses `%USERPROFILE%\.codex`. Run the same command from an updated copy to upgrade.
-
-In the desktop app, open **Settings → Hooks**. In the CLI, use `/hooks`. Review and trust the three entries for this script, `UserPromptSubmit`, `Stop`, and `Interrupt`. Reopen Codex if the entries do not appear. If you already have a separate shutdown hook, disable it before enabling these entries. [Codex hooks and trust](https://learn.chatgpt.com/docs/hooks#review-and-trust-hooks)
+The installer copies the script into `%CODEX_HOME%\codex-shutdown-hook` and merges its entries into `%CODEX_HOME%\hooks.json`. If `CODEX_HOME` is unset, it uses `%USERPROFILE%\.codex`. Double-click the installer from a newer copy to upgrade. It replaces this repository's previous Python registrations. If you configured a separate shutdown hook, disable it before enabling these entries.
 
 ## Use
 
@@ -31,8 +27,8 @@ Interrupting the armed turn clears the request. Once Windows accepts a shutdown,
 
 ## Uninstall
 
-```powershell
-py -3 .\shutdown_hook.py uninstall
+```cmd
+install.bat uninstall
 ```
 
-This unregisters the three entries while retaining the installed script and local results. The local state stores the session and turn IDs, a completion marker while armed, and the latest result. The script sends no data over the network.
+This unregisters the three entries while retaining the installed script and local results. The latest result stores the session and turn IDs. Each request keeps a completion marker until the turn stops or is interrupted. The script sends no data over the network.
